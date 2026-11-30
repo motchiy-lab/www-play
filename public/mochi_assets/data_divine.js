@@ -456,5 +456,21 @@ export function createDivineUpgradesData(game, hasDivineUpgrade){
       desc: "建物の生産力を+3000%し、いくつかの特殊なアイテムを解放する！",
       flavor: "いつかその輪廻が報われる時は来るのだろうか？",
     },
+    {
+      name: "Motchiy Lab",
+      cost: 100n,
+      bought: false,
+      effect() {
+        game.reinBuildingsMultiplier += 3000000n;
+      },
+      initialBonusEffect(bonus) {
+      },
+      unlock() {
+        return game.reincarnations >= 5;
+      },
+      unlocked: false,
+      desc: "建物の生産力を+300%し、いくつかのおもちゃを解放する。これらのおもちゃに特に意味はない。",
+      flavor: "『Heiki's Board』『yt-dlp on Motchiy』『Play on Heiki!』『Motchiy ToDo』『ことのは便箋』『■■■■■■』『■■■■』『■■■■■■■』『■■■■■■』『■■■■■■■』『■■■■■』『■■■■』",
+    },
   ];
 }
