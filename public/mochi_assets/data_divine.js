@@ -457,20 +457,63 @@ export function createDivineUpgradesData(game, hasDivineUpgrade){
       flavor: "いつかその輪廻が報われる時は来るのだろうか？",
     },
     {
-      name: "Motchiy Lab",
+      name: "Motchiy Lab・I",
       cost: 100n,
       bought: false,
       effect() {
         game.reinBuildingsMultiplier += 3000000n;
       },
       initialBonusEffect(bonus) {
+        bonus.buildings["バイトたくたん"] ??= {};
+        const building = bonus.buildings["Motchiyサーバー"];
+        building.owned = (building.owned ?? 0n) + 1n;
       },
       unlock() {
         return game.reincarnations >= 5;
       },
       unlocked: false,
-      desc: "建物の生産力を+300%し、いくつかのおもちゃを解放する。これらのおもちゃに特に意味はない。",
+      desc: "建物の生産力を+300%し、いくつかのおもちゃを解放する。転生時のMotchiyサーバーの初期所持数+1。",
       flavor: "『Heiki's Board』『yt-dlp on Motchiy』『Play on Heiki!』『Motchiy ToDo』『ことのは便箋』『■■■■■■』『■■■■』『■■■■■■■』『■■■■■■』『■■■■■■■』『■■■■■』『■■■■』",
+    },
+    {
+      name: "Motchiy Lab・II",
+      cost: 300n,
+      bought: false,
+      effect() {
+        game.reinBuildingsMultiplier += 5000000n;
+      },
+      initialBonusEffect(bonus) {
+        bonus.buildings["バイトたくたん"] ??= {};
+        const building = bonus.buildings["Motchiyサーバー"];
+        building.owned = (building.owned ?? 0n) + 10n;
+        building.multiplier = (building.multiplier ?? 0n) + 3000000n;
+      },
+      unlock() {
+        return game.reincarnations >= 10;
+      },
+      unlocked: false,
+      desc: "建物の生産力を+500%し、転生時のMotchiyサーバーの初期所持数+10、生産力を+300%。",
+      flavor: "世界を作り続ける。",
+    },
+    {
+      name: "Motchiy Lab・III",
+      cost: 750n,
+      bought: false,
+      effect() {
+        game.reinBuildingsMultiplier += 7500000n;
+      },
+      initialBonusEffect(bonus) {
+        bonus.buildings["バイトたくたん"] ??= {};
+        const building = bonus.buildings["Motchiyサーバー"];
+        building.owned = (building.owned ?? 0n) + 30n;
+        building.multiplier = (building.multiplier ?? 0n) + 5000000n;
+      },
+      unlock() {
+        return game.reincarnations >= 15;
+      },
+      unlocked: false,
+      desc: "建物の生産力を+750%し、転生時のMotchiyサーバーの初期所持数+30、生産力を+500%。",
+      flavor: "すべてはその筆の先。",
     },
   ];
 }
