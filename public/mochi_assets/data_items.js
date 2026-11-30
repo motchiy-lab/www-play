@@ -699,6 +699,72 @@ export function createItemsData(game, getClickPower, isDebug, hasDivineUpgrade){
     },
     
     {
+      name: "[(r1)ボトルメールキット(end)]",
+      cost: 1000000000000n,
+      owned: 0n,
+      unlock() {
+        return hasDivineUpgrade("Motchiy Lab");
+      },
+      effect() {
+      },
+      unlocked: false,
+      desc: "特に効果はないアイテム。",
+      flavor: "書きやすいペン、便箋一枚、それから流すためのボトルひとつ。紡いだことのはは、いつか多くの返事とともに戻ってくる。",
+    },
+    {
+      name: "[(r1)掲示板のミニチュア(end)]",
+      cost: 1000000000000n,
+      owned: 0n,
+      unlock() {
+        return hasDivineUpgrade("Motchiy Lab");
+      },
+      effect() {
+      },
+      unlocked: false,
+      desc: "特に効果はないアイテム。",
+      flavor: "いつのまにか掲載内容が更新されるという不思議な掲示板……の1/6ミニチュア。",
+    },
+    {
+      name: "[(r1)ディスクとフィルム(end)]",
+      cost: 1000000000000n,
+      owned: 0n,
+      unlock() {
+        return hasDivineUpgrade("Motchiy Lab");
+      },
+      effect() {
+      },
+      unlocked: false,
+      desc: "特に効果はないアイテム。",
+      flavor: "動画を保存するためのディスクとフィルム。今は何もないが、逆に言えばどんなビデオでも焼き込める。",
+    },
+    {
+      name: "[(r1)レトロなゲーム機(end)]",
+      cost: 1000000000000n,
+      owned: 0n,
+      unlock() {
+        return hasDivineUpgrade("Motchiy Lab");
+      },
+      effect() {
+      },
+      unlocked: false,
+      desc: "特に効果はないアイテム。",
+      flavor: "かなり昔の小さな携帯型ゲーム機。あらかじめチップに書き込まれたゲームだけを遊べるタイプ。",
+    },
+    {
+      name: "[(r1)ライムグリーンのカレンダー(end)]",
+      cost: 1000000000000n,
+      owned: 0n,
+      unlock() {
+        return hasDivineUpgrade("Motchiy Lab");
+      },
+      effect() {
+      },
+      unlocked: false,
+      desc: "特に効果はないアイテム。",
+      flavor: "ライムグリーンを基調としたカレンダー。手触りがよく、めくっていて心地よい。",
+    },
+    
+    {
       name: "[(disad)ガドリニウムの匣(end)]",
       cost: 100n,
       owned: 0n,
