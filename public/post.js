@@ -127,12 +127,13 @@
           addLog(`失敗: HTTP ${response.status}`, 'failure');
         }
       } else {
+        const { jsdata } = await response.json();
         if (response.ok) {
           successCount++;
-          addLog(`成功: HTTP ${response.status} (${response.headers.get('Content-Type')}), ${JSON.stringify(await response.json())}`, 'success');
+          addLog(`成功: HTTP ${response.status} (${response.headers.get('Content-Type')}), ${JSON.stringify(jsdata)}`, 'success');
         } else {
           failureCount++;
-          addLog(`失敗: HTTP ${response.status} (${response.headers.get('Content-Type')}), ${JSON.stringify(await response.json())}`, 'failure');
+          addLog(`失敗: HTTP ${response.status} (${response.headers.get('Content-Type')}), ${JSON.stringify(jsdata)}`, 'failure');
         }
       }
     } catch (error) {
