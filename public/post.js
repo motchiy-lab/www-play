@@ -8,6 +8,7 @@
   const bodyInput = $('post-body');
   const waitCheckbox = $('post-wait');
   const logsCheckbox = $('post-logs');
+  const detailsCheckbox = $('post-details');
 
   const startButton = $('post-start');
   const stopButton = $('post-stop');
@@ -117,12 +118,22 @@
 
       totalCount++;
 
-      if (response.ok) {
-        successCount++;
-        addLog(`成功: HTTP ${response.status}`, 'success');
+      if (!detailsCheckbox.checked) {
+        if (response.ok) {
+          successCount++;
+          addLog(`成功: HTTP ${response.status}`, 'success');
+        } else {
+          failureCount++;
+          addLog(`失敗: HTTP ${response.status}`, 'failure');
+        }
       } else {
-        failureCount++;
-        addLog(`失敗: HTTP ${response.status}`, 'failure');
+        if (response.ok) {
+          successCount++;
+          addLog(`成功: HTTP ${response.status}, ${response.json()}`, 'success');
+        } else {
+          failureCount++;
+          addLog(`失敗: HTTP ${response.status}, ${response.json()}`, 'failure');
+        }
       }
     } catch (error) {
       if (error.name === 'AbortError') {
