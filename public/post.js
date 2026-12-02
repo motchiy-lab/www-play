@@ -129,10 +129,10 @@
       } else {
         if (response.ok) {
           successCount++;
-          addLog(`成功: HTTP ${response.status}, ${response.json()}`, 'success');
+          addLog(`成功: HTTP ${response.status}, ${await response.json()}`, 'success');
         } else {
           failureCount++;
-          addLog(`失敗: HTTP ${response.status}, ${response.json()}`, 'failure');
+          addLog(`失敗: HTTP ${response.status}, ${await response.json()}`, 'failure');
         }
       }
     } catch (error) {
