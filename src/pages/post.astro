@@ -6,12 +6,12 @@ import "styles/post.css";
 <MainLayout title="マルチラインPOSTリクエスター - Play on Heiki!" description="一定時間おきに、指定のアドレスへPOSTリクエストを送り続ける装置です。並列実行も可能です！" tags="HTTP,リクエスト,POST" pageClass="post-page">
     <main class="documents-container">
         <h1>マルチラインPOSTリクエスター</h1>
-        <div class="options-row">
-            <div class="post-field">
-              <label for="post-url">送信先アドレス</label>
-              <input type="url" id="post-url" placeholder="https://example.com/api">
-            </div>
+        <div class="post-field">
+          <label for="post-url">送信先アドレス</label>
+          <input type="url" id="post-url" placeholder="https://example.com/api">
+        </div>
           
+        <div class="options-row">
             <div class="post-field">
               <label for="post-interval">送信間隔（秒）</label>
               <input type="number" id="post-interval" value="1" min="0.01" step="0.01">
@@ -21,15 +21,15 @@ import "styles/post.css";
               <label for="post-lines">並列送信ライン数</label>
               <input type="number" id="post-lines" value="1" min="1" step="1">
             </div>
-        </div>
       
-        <div class="post-field">
-          <label for="post-format">リクエスト形式</label>
-          <select id="post-format">
-            <option value="json">JSON（application/json）</option>
-            <option value="text">プレーンテキスト（text/plain）</option>
-            <option value="form">URLエンコード</option>
-          </select>
+            <div class="post-field">
+              <label for="post-format">リクエスト形式</label>
+              <select id="post-format">
+                <option value="json">JSON（application/json）</option>
+                <option value="text">プレーンテキスト（text/plain）</option>
+                <option value="form">URLエンコード</option>
+              </select>
+            </div>
         </div>
       
         <div class="post-field">
@@ -45,6 +45,11 @@ import "styles/post.css";
         <div class="post-field post-checkbox">
           <label for="post-logs">レスポンスのログを出力する</label>
           <input type="checkbox" id="post-logs" checked>
+        </div>
+
+        <div class="post-field post-checkbox">
+          <label for="post-details">詳細なログを出力する</label>
+          <input type="checkbox" id="post-details" checked>
         </div>
 
         <div class="post-buttons">
