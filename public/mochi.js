@@ -1798,13 +1798,13 @@ function save() {
     ),
   };
 
-  localStorage.setItem("cookieEmpirePro_Snapshot", JSON.stringify(data));
+  localStorage.setItem("MotchiiClicker", JSON.stringify(data));
 }
 
 /* LOAD */
 
 function load() {
-  const s = localStorage.getItem("cookieEmpirePro_Snapshot");
+  const s = localStorage.getItem("MotchiiClicker");
   if (!s) return;
 
   const data = JSON.parse(s);
