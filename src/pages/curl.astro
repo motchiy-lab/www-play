@@ -26,14 +26,24 @@ import "styles/curl.css";
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-f"> 失敗をエラーにする (-f)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-G"> GETで送信 (-G)</label>
         </div>
+
         <br />
+
         <div class="options-grid">
-          <div class="option-item">
-            <label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-A"> User-Agent (-A)</label>
-            <input type="text" placeholder="Motchilla/5.0">
-          </div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-X"> メソッド (-X)</label><input type="text" placeholder="POST"></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-o"> ファイル名を付けて保存 (-o)</label><input type="text" placeholder="output.txt"></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-u"> 基本認証 (-u)</label><input type="text" placeholder="motchiy:passwd123"></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-A"> User-Agent (-A)</label><input type="text" placeholder="Motchilla/5.0"></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-e"> リファラURL (-e)</label><input type="text" placeholder="https://motchiy.com/"></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-b"> 送信するCookie (-b)</label><input type="text" placeholder="choc_chip_cookie.txt"></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-c"> 受信するCookie (-c)</label><input type="text" placeholder="almond_cookie.txt"></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-m"> 最大通信秒数 (-m)</label><input type="text" placeholder="5"></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-T"> ファイルをアップロード (-T)</label><input type="text" placeholder="file.txt"></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-x"> プロキシサーバ (-x)</label><input type="text" placeholder="https://motchiy.com/"></div>
         </div>
+
         <br />
+
         <div id="headers-list"></div>
         <button type="button" id="add-header">+ ヘッダー追加 (-H)</button>
         <template id="tpl-header">
