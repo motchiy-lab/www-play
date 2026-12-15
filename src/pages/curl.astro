@@ -1,6 +1,6 @@
 ---
 import MainLayout from "layouts/Main.astro";
-import "styles/post.css";
+import "styles/curl.css";
 ---
 
 <MainLayout title="マルチラインPOSTリクエスター - Play on Heiki!" description="一定時間おきに、指定のアドレスへPOSTリクエストを送り続ける装置です。並列実行も可能です！" tags="HTTP,リクエスト,POST" pageClass="post-page">
@@ -10,6 +10,8 @@ import "styles/post.css";
           <label for="curl-url">送信先アドレス</label>
           <input type="url" id="curl-url" placeholder="https://example.com/">
         </div>
+
+        <hr>
 
         <div class="options-row">
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-I"> ヘッダーのみ取得 (-I)</label>
@@ -42,5 +44,5 @@ import "styles/post.css";
 
         <textarea id="c-out" rows="3" readonly></textarea>
     </main>
-    <script src="/post.js" defer></script>
+    <script src="/curl.js" defer></script>
 </MainLayout>
