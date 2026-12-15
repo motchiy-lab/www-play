@@ -105,42 +105,6 @@
     grid-template-columns: repeat(3, 1fr);
 }
 
-/* モーダル背景 */
-.dialog-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(4px);
-  display: none;
-  place-items: center;
-  padding: 16px;
-  z-index: 100;
-}
-
-/* モーダル本体 */
-.dialog-card {
-  position: relative;
-  width: min(92vw, 400px);
-  background: #ffffff;
-  color: #1e293b;
-  border-radius: 16px;
-  padding: 28px 24px 24px;
-  text-align: center;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
-  animation: modal-pop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes modal-pop {
-  from {
-    opacity: 0;
-    transform: scale(0.94) translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
 /* 閉じるボタン */
 .dialog-close {
   position: absolute;
@@ -202,3 +166,30 @@
   color: #1e293b;
   transition: transform 0.1s, filter 0.15s;
 }
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 50;
+}
+
+.dialog-backdrop.show {
+  display: flex;
+}
+
+.dialog-card {
+  position: relative;
+  width: min(92vw, 520px);
+  background: #ccc;
+  border: 1px solid #444;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 16px 60px rgba(0, 0, 0, 0.35);
+}
+
