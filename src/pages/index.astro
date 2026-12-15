@@ -9,6 +9,34 @@ import "styles/portal.css";
     tags="ミニゲーム,HTML"
 >
     <main class="documents-container">
+        <style>
+          /* 画像を表示する枠の設定 */
+          .slideshow {
+            position: relative;
+            width: 500px;  /* 表示したい幅に合わせて調整 */
+            height: 300px; /* 表示したい高さに合わせて調整 */
+            overflow: hidden;
+          }
+        
+          /* 2枚の画像をまったく同じ位置に重ねる */
+          .slideshow img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            /* 0.5秒かけて透明度を滑らかに変化させる */
+            transition: opacity 0.5s ease-in-out; 
+          }
+        
+          /* 表示中の画像だけ透明度を1（不透明）にする */
+          .slideshow img.active {
+            opacity: 1;
+          }
+        </style>
+
         <h1>Play on Heiki! ゲームポータル</h1>
         <img id="img1" class="portal-thumbnail" alt="Play on Heiki!のゲームポータル"/>
         <img id="img2" />
