@@ -141,6 +141,7 @@
 }
 
 .dialog-buttons button {
+  flex: 1 1 110px;
   font: inherit;
   border-radius: 10px;
   border: 1px solid #ccc;
