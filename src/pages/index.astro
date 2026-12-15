@@ -38,8 +38,10 @@ import "styles/portal.css";
         </style>
 
         <h1>Play on Heiki! ゲームポータル</h1>
-        <img id="img1" class="portal-thumbnail" alt="Play on Heiki!のゲームポータル"/>
-        <img id="img2" />
+        <div class="slideshow portal-thumbnail">
+          <img id="img1" class="active" alt="Play on Heiki!のゲームポータル" src="site_assets/tn_mochi.png" />
+          <img id="img2" alt="" src="site_assets/tn_mochi.png" />
+        </div>
         <h2>Welcome to Play on Heiki!</h2>
         <p>
             こんにちは！
@@ -142,7 +144,7 @@ import "styles/portal.css";
     
       const img1 = document.getElementById('img1');
       const img2 = document.getElementById('img2');
-      img1.src = images[0];
+      img1.src = 'site_assets/' + images[0];
       setInterval(() => {
         currentIndex = (currentIndex + 1) % images.length;
         const nextSrc = 'site_assets/' + images[currentIndex];
