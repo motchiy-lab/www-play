@@ -175,7 +175,7 @@
     text-align: center;
     box-shadow: 0 16px 60px rgba(0, 0, 0, 0.35);
     animation: pop 180ms ease-out;
-    position: absolute; 
+    position: relative; 
 }
 
 @keyframes pop {
@@ -234,4 +234,6 @@
   border: none;
   font-size: 1.4rem;
   cursor: pointer;
+  width: auto;
+  padding: 4px 10px;
 }
