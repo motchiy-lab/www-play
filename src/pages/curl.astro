@@ -14,21 +14,26 @@ import "styles/curl.css";
         <hr>
 
         <div class="options-grid">
-            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-I"> ヘッダーのみ取得 (-I)</label>
+            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-i"> ヘッダも取得 (-i)</label>
+            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-I"> ヘッダのみ取得 (-I)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-k"> 証明書エラーを無視 (-k)</label>
-            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-L"> リダイレクトする (-I)</label>
+            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-L"> リダイレクトする (-L)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-#"> 進捗をバーで表示 (-#)</label>
+            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-sS"> 進捗を非表示 (-sS)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-s"> 進捗やエラーを非表示 (-s)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-V"> 詳細を出力 (-V)</label>
+            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-O"> URLを名前にして保存 (-O)</label>
+            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-f"> 失敗をエラーにする (-f)</label>
+            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-G"> GETで送信 (-G)</label>
         </div>
-
+        <br />
         <div class="options-grid">
           <div class="option-item">
             <label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-A"> User-Agent (-A)</label>
             <input type="text" placeholder="Motchilla/5.0">
           </div>
         </div>
-
+        <br />
         <div id="headers-list"></div>
         <button type="button" id="add-header">+ ヘッダー追加 (-H)</button>
         <template id="tpl-header">
