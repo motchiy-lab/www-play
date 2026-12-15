@@ -1,0 +1,58 @@
+.documents-container .curl-field {
+  margin-bottom: 14px;
+}
+
+.documents-container label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.documents-container input[type="number"],
+.documents-container input[type="url"],
+.documents-container select,
+.documents-container textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.documents-container textarea {
+  resize: vertical;
+}
+
+.documents-container .curl-buttons {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.documents-container button {
+  padding: 9px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.documents-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.options-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap; 
+}
+
+.options-row .curl-field {
+  flex: 1;
+}
+
+.curl-checkbox {
+  display: flex;
+  align-items: center;
+}
