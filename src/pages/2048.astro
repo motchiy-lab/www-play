@@ -23,20 +23,18 @@ import MainLayout from "layouts/Main.astro";
         <br />
         <a class="game-link" href="/32768/">Also play 32768!</a>
 
-        <div id="game-over-overlay" class="game-over-overlay" aria-hidden="true">
-          <div class="modal-box">
-            <button id="close-modal" type="button">×</button>
-            <h2 id="end-heading">Game Over!</h2>
-            <p>Final Score: <span id="final-score">0</span></p>
-            <div id="end-summary" class="end-summary"></div>
-            <div class="modal-actions">
-              <button id="btn-again" type="button">リトライ</button>
-              <button id="btn-post" type="button">Twitterで共有</button>
-              <button id="btn-creator" type="button">作者のTwitter</button>
+        <div id="game-over-overlay" class="dialog-backdrop" aria-hidden="true">
+          <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="end-heading">
+            <button id="close-modal" class="dialog-close" type="button" aria-label="閉じる">×</button>
+            <h2 id="end-heading" class="dialog-title">Game Over!</h2>
+            <div id="end-summary" class="dialog-stats"></div>
+            <div class="dialog-buttons">
+              <button id="btn-again" class="btn-primary" type="button">リトライ</button>
+              <button id="btn-post" type="button">Xで共有</button>
+              <button id="btn-creator" type="button">作者のX</button>
             </div>
           </div>
         </div>
-
 
     </main>
     <script is:inline src="/2048.js"></script>
