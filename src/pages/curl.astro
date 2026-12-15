@@ -3,7 +3,7 @@ import MainLayout from "layouts/Main.astro";
 import "styles/curl.css";
 ---
 
-<MainLayout title="マルチラインPOSTリクエスター - Play on Heiki!" description="一定時間おきに、指定のアドレスへPOSTリクエストを送り続ける装置です。並列実行も可能です！" tags="HTTP,リクエスト,POST" pageClass="post-page">
+<MainLayout title="curlコマンドジェネレーター - Play on Heiki!" description="オプションがやたらとあるcurlコマンドを、チェックボックスをポチポチするだけで視覚的にわかりやすく作成できるツールです。" tags="curl,プログラミング,コマンド" pageClass="curl-page">
     <main class="documents-container">
         <h1>curlコマンドジェネレーター</h1>
         <div class="post-field">
@@ -31,6 +31,7 @@ import "styles/curl.css";
 
         <div class="options-grid">
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-X"> メソッド (-X)</label><input type="text" placeholder="POST"></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-H"> ヘッダ (-H)</label><input type="text" placeholder="Content-Type: application/json"></div>
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-o"> ファイル名を付けて保存 (-o)</label><input type="text" placeholder="output.txt"></div>
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-u"> 基本認証 (-u)</label><input type="text" placeholder="motchiy:passwd123"></div>
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-A"> User-Agent (-A)</label><input type="text" placeholder="Motchilla/5.0"></div>
@@ -44,7 +45,7 @@ import "styles/curl.css";
 
         <br />
 
-        <div id="headers-list"></div>
+        <!-- <div id="headers-list"></div>
         <button type="button" id="add-header">+ ヘッダー追加 (-H)</button>
         <template id="tpl-header">
           <div class="options-row">
@@ -52,7 +53,7 @@ import "styles/curl.css";
             <input type="text" class="h-val" placeholder="Bearer token">
             <button type="button" class="remove-row">×</button>
           </div>
-        </template>
+        </template> -->
 
         <textarea id="c-out" rows="3" readonly></textarea>
     </main>
