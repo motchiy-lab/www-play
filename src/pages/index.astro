@@ -10,15 +10,10 @@ import "styles/portal.css";
 >
     <main class="documents-container">
         <style>
-          /* 画像を表示する枠の設定 */
           .slideshow {
             position: relative;
-            width: 500px;  /* 表示したい幅に合わせて調整 */
-            height: 300px; /* 表示したい高さに合わせて調整 */
             overflow: hidden;
           }
-        
-          /* 2枚の画像をまったく同じ位置に重ねる */
           .slideshow img {
             position: absolute;
             top: 0;
@@ -27,11 +22,8 @@ import "styles/portal.css";
             height: 100%;
             object-fit: cover;
             opacity: 0;
-            /* 0.5秒かけて透明度を滑らかに変化させる */
             transition: opacity 0.5s ease-in-out; 
           }
-        
-          /* 表示中の画像だけ透明度を1（不透明）にする */
           .slideshow img.active {
             opacity: 1;
           }
@@ -136,7 +128,7 @@ import "styles/portal.css";
         'tn_mochi.png',
         'tn_2048.png',
         'tn_dino.png',
-        'tn_mine.png'
+        'tn_minesweeper.png'
       ];
     
       let currentIndex = 0;
@@ -158,6 +150,6 @@ import "styles/portal.css";
           img2.classList.remove('active');
         }
         isImg1Active = !isImg1Active;
-      }, 1000);
+      }, 3000);
     </script>
 </MainLayout>
