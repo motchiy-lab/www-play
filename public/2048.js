@@ -280,36 +280,32 @@ function updateBoard() {
   document.getElementById("score").innerText = score;
 
   if (gameOver) {
-    document.getElementById("final-score").innerText = score;
-
     if (score > highScore) {
       highScore = score;
       localStorage.setItem("2048HighScore", String(highScore));
       document.getElementById("high-score").innerText = highScore;
     }
 
-    const topValue = Math.max(0, ...board.flat().map((cell) => (cell ? cell.value : 0)));
     const summaryBox = document.getElementById("end-summary");
-    summaryBox.textContent = `スコア: ${score}\nハイスコア: ${highScore}\n`;
-    
+    summaryBox.textContent = `スコア: ${score}\nハイスコア: ${highScore}`;
+
     const postBtn = document.getElementById("btn-post");
     postBtn.onclick = () => {
       const shareUrl = location.href.split("#")[0];
-      const msg = encodeURIComponent(`2048: The Unlimited Motchiyでスコア ${score}を達成！ ${shareUrl}`);
-      window.open(`https://twitter.com{msg}`, "_blank", "noopener,noreferrer");
+      const msg = encodeURIComponent(
+        `2048: The Unlimited Motchiyでスコア ${score} を達成！ ${shareUrl}`
+      );
+      window.open(
+        `https://twitter.com{msg}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
     };
-    
+
     const overlayEl = document.getElementById("game-over-overlay");
-    overlayEl.style.display = "flex";
+    overlayEl.style.display = "grid";
     overlayEl.setAttribute("aria-hidden", "false");
   }
-}
-
-function showEndDialog(points, best) {
-  const topTile = Math.max(...gridCells.flat().map(t => (t ? t.value : 0)));
-  document.getElementById("end-summary").textContent =
-    `スコア: ${points}\nハイスコア: ${best}`;
-  document.getElementById("game-over-overlay").style.display = "flex";
 }
 
 function showTileFallback(image, tileElement) {
