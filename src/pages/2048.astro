@@ -20,17 +20,23 @@ import MainLayout from "layouts/Main.astro";
         <div class="game-board-shell">
             <div id="game-board" class="game-board game-board--2048"></div>
         </div>
-        <div id="game-over-overlay" class="game-over-overlay">
-            <h2>Game Over!</h2>
-            <p>
-                Your Score: <span id="final-score">0</span>
-            </p>
-            <button onclick="newGame()" class="game-over-retry">
-                Play Again
-            </button>
-        </div>
         <br />
         <a class="game-link" href="/32768/">Also play 32768!</a>
+
+        <div id="game-over-overlay" class="game-over-overlay" aria-hidden="true">
+          <div class="modal-box">
+            <button id="close-modal" type="button">×</button>
+            <h2 id="end-heading">Game Over!</h2>
+            <div id="end-summary" class="end-summary"></div>
+            <div class="modal-actions">
+              <button id="btn-again" type="button">リトライ</button>
+              <button id="btn-post" type="button">Twitterで共有</button>
+              <button id="btn-creator" type="button">作者のTwitter</button>
+            </div>
+          </div>
+        </div>
+
+
     </main>
     <script is:inline src="/2048.js"></script>
 </MainLayout>
