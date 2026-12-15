@@ -331,6 +331,7 @@ function showResult(isWin) {
   els.overlay.classList.add("show");
   els.overlay.setAttribute("aria-hidden", "false");
   els.closeModalBtn.onclick = closeResultModal;
+  els.closeModalBtn.style.display = "";
 
   if (isWin) {
     lastScore = computeScore();
