@@ -43,7 +43,6 @@ function initGame() {
 
   hideEndModal();
   
-  // 初期化後にイベントを登録する
   window.addEventListener("resize", resizeBoard);
   document.addEventListener("keydown", handleKeydown);
 
