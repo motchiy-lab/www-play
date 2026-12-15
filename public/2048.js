@@ -51,6 +51,8 @@ function initGame() {
     return;
   }
 
+  hideEndModal();
+  
   // 初期化後にイベントを登録する
   window.addEventListener("resize", resizeBoard);
   document.addEventListener("keydown", handleKeydown);
@@ -59,6 +61,12 @@ function initGame() {
   boardElement.addEventListener("pointerup", handlePointerUp);
   boardElement.addEventListener("pointercancel", handlePointerCancel);
 
+  document.getElementById("close-modal")?.addEventListener("click", hideEndModal);
+  document.getElementById("btn-again")?.addEventListener("click", newGame);
+  document.getElementById("btn-creator")?.addEventListener("click", () => {
+    window.open("https://twitter.com", "_blank", "noopener,noreferrer");
+  });
+  
   setGame();
 }
 
@@ -68,6 +76,12 @@ if (document.readyState === "loading") {
   });
 } else {
   initGame();
+}
+
+function hideEndModal() {
+  const modalBackdrop = document.getElementById("game-over-overlay");
+  modalBackdrop.style.display = "none";
+  modalBackdrop.setAttribute("aria-hidden", "true");
 }
 
 function setGame() {
@@ -119,7 +133,7 @@ function setGame() {
     }
   }
 
-  document.getElementById("game-over-overlay").style.display = "none";
+  hideEndModal();
 
   addRandomTile();
   addRandomTile();
@@ -277,14 +291,35 @@ function updateBoard() {
 
   if (gameOver) {
     document.getElementById("final-score").innerText = score;
-    document.getElementById("game-over-overlay").style.display = "flex";
 
     if (score > highScore) {
       highScore = score;
       localStorage.setItem("2048HighScore", String(highScore));
       document.getElementById("high-score").innerText = highScore;
     }
+
+    const topValue = Math.max(0, ...board.flat().map((cell) => (cell ? cell.value : 0)));
+    const summaryBox = document.getElementById("end-summary");
+    summaryBox.textContent = `スコア: ${score}\nハイスコア: ${highScore}\n`;
+    
+    const postBtn = document.getElementById("btn-post");
+    postBtn.onclick = () => {
+      const shareUrl = location.href.split("#")[0];
+      const msg = encodeURIComponent(`2048: The Unlimited Motchiyでスコア ${score}を達成！ ${shareUrl}`);
+      window.open(`https://twitter.com{msg}`, "_blank", "noopener,noreferrer");
+    };
+    
+    const overlayEl = document.getElementById("game-over-overlay");
+    overlayEl.style.display = "flex";
+    overlayEl.setAttribute("aria-hidden", "false");
   }
+}
+
+function showEndDialog(points, best) {
+  const topTile = Math.max(...gridCells.flat().map(t => (t ? t.value : 0)));
+  document.getElementById("end-summary").textContent =
+    `スコア: ${points}\nハイスコア: ${best}`;
+  document.getElementById("game-over-overlay").style.display = "flex";
 }
 
 function showTileFallback(image, tileElement) {
