@@ -10,11 +10,8 @@ import "styles/portal.css";
 >
     <main class="documents-container">
         <h1>Play on Heiki! ゲームポータル</h1>
-        <img
-            src="/site_assets/gameportal_thumbnail.png"
-            class="portal-thumbnail"
-            alt="Play on Heiki!のゲームポータル"
-        />
+        <img id="img1" class="portal-thumbnail" alt="Play on Heiki!のゲームポータル"/>
+        <img id="img2" />
         <h2>Welcome to Play on Heiki!</h2>
         <p>
             こんにちは！
@@ -102,4 +99,35 @@ import "styles/portal.css";
             関係ない記事もかなり多いですが、ぜひ覗いてみてください！
         </p>
     </main>
+
+
+    <script>
+      const images = [
+        'tn_mochi.png',
+        'tn_2048.png',
+        'tn_dino.png',
+        'tn_mine.png'
+      ];
+    
+      let currentIndex = 0;
+      let isImg1Active = true;
+    
+      const img1 = document.getElementById('img1');
+      const img2 = document.getElementById('img2');
+      img1.src = images[0];
+      setInterval(() => {
+        currentIndex = (currentIndex + 1) % images.length;
+        const nextSrc = 'site_assets/' + images[currentIndex];
+        if (isImg1Active) {
+          img2.src = nextSrc;
+          img2.classList.add('active');
+          img1.classList.remove('active');
+        } else {
+          img1.src = nextSrc;
+          img1.classList.add('active');
+          img2.classList.remove('active');
+        }
+        isImg1Active = !isImg1Active;
+      }, 1000);
+    </script>
 </MainLayout>
