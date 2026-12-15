@@ -69,7 +69,7 @@ if (document.readyState === "loading") {
 
 function hideEndModal() {
   const modalBackdrop = document.getElementById("game-over-overlay");
-  modalBackdrop.style.display = "none";
+  modalBackdrop.classList.remove("show")
   modalBackdrop.setAttribute("aria-hidden", "true");
 }
 
@@ -302,7 +302,7 @@ function updateBoard() {
     };
 
     const overlayEl = document.getElementById("game-over-overlay");
-    overlayEl.style.display = "grid";
+    overlayEl.classList.add("show")
     overlayEl.setAttribute("aria-hidden", "false");
   }
 }
