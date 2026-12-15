@@ -27,6 +27,7 @@ const els = {
   retryBtn: document.getElementById("retryBtn"),
   shareBtn: document.getElementById("shareBtn"),
   authorBtn: document.getElementById("authorBtn"),
+  closeModalBtn: document.getElementById("closeModalBtn"),
 };
 
 let board = [];
@@ -104,6 +105,11 @@ function startTimer() {
 function stopTimer() {
   clearInterval(timerId);
   timerId = null;
+}
+
+function closeResultModal() {
+  els.overlay.classList.remove("show");
+  els.overlay.setAttribute("aria-hidden", "true");
 }
 
 function createBoard() {
@@ -324,6 +330,7 @@ function showResult(isWin) {
 
   els.overlay.classList.add("show");
   els.overlay.setAttribute("aria-hidden", "false");
+  els.closeModalBtn.onclick = closeResultModal;
 
   if (isWin) {
     lastScore = computeScore();
