@@ -286,16 +286,16 @@ function updateBoard() {
     }
 
     const summaryBox = document.getElementById("end-summary");
-    summaryBox.textContent = `スコア: ${score}\nハイスコア: ${highScore}`;
+    document.getElementById("end-summary").innerHTML = `スコア: ${score}<br>ハイスコア: ${highScore}`;
 
     const postBtn = document.getElementById("btn-post");
     postBtn.onclick = () => {
       const shareUrl = location.href.split("#")[0];
       const msg = encodeURIComponent(
-        `2048: The Unlimited Motchiyでスコア ${score} を達成！ ${shareUrl}`
+        `2048: The Unlimited Motchiyでスコア ${score} を達成しました！ ${shareUrl}`
       );
       window.open(
-        `https://twitter.com{msg}`,
+        `https://twitter.com/intent/tweet?text=${msg}`,
         "_blank",
         "noopener,noreferrer"
       );
