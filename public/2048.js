@@ -41,16 +41,6 @@ function initGame() {
     return;
   }
 
-  if (
-    !document.getElementById("score") ||
-    !document.getElementById("high-score") ||
-    !document.getElementById("game-over-overlay") ||
-    !document.getElementById("final-score")
-  ) {
-    console.error("2048: ゲームに必要なHTML要素が不足しています。");
-    return;
-  }
-
   hideEndModal();
   
   // 初期化後にイベントを登録する
