@@ -13,23 +13,20 @@ import "styles/curl.css";
 
         <hr>
 
-        <div class="options-row">
+        <div class="options-grid">
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-I"> ヘッダーのみ取得 (-I)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-k"> 証明書エラーを無視 (-k)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-L"> リダイレクトする (-I)</label>
-        </div>
-
-        <div class="options-row">
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-#"> 進捗をバーで表示 (-#)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-s"> 進捗やエラーを非表示 (-s)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-V"> 詳細を出力 (-V)</label>
         </div>
 
-        <div class="options-row">
-          <label class="post-checkbox">
-            <input type="checkbox" class="curl-arg" data-arg="-A"> User-Agent (-A)
-          </label>
-          <input type="text" placeholder="Motchilla/5.0">
+        <div class="options-grid">
+          <div class="option-item">
+            <label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-A"> User-Agent (-A)</label>
+            <input type="text" placeholder="Motchilla/5.0">
+          </div>
         </div>
 
         <div id="headers-list"></div>
