@@ -105,3 +105,9 @@
     grid-template-columns: repeat(3, 1fr);
 }
 
+.dialog-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); display: none; place-items: center; z-index: 100; }
+.dialog-card { position: relative; width: min(92vw, 420px); background: #fff; color: #1e293b; border-radius: 16px; padding: 28px 24px; text-align: center; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25); }
+.dialog-close { position: absolute; top: 12px; right: 14px; background: none; border: none; font-size: 1.5rem; color: #64748b; cursor: pointer; }
+.dialog-stats { background: #f1f5f9; border-radius: 10px; padding: 14px; margin: 16px 0 20px; white-space: pre-wrap; font-weight: 600; line-height: 1.7; }
+.dialog-buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.dialog-buttons button { flex: 1 1 110px; padding: 10px 14px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; background: #e2e8f0; color: #0f172a; }
