@@ -72,3 +72,35 @@
         padding: 0 12px;
     }
 }
+
+.modal-box {
+  position: relative;
+  width: min(90vw, 480px);
+  background: #d4d4d4;
+  color: #111;
+  border-radius: 18px;
+  padding: 22px;
+}
+
+#close-modal {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: auto;
+    background: transparent;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.end-modal {
+    space: pre-wrap;
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.end-summary {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(3, 1fr);
+}
