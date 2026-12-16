@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const escapeArg = (val, shell) => {
     if (shell === "cmd") {
-      return `"${val.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+      return `"${val.replace(/"/g, '\\"')}"`;
     }
     return `'${val.replace(/'/g, "'\\''")}'`;
   };
@@ -34,26 +34,28 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const updateCommand = () => {
+    const shell = document.querySelector('input[name="shell-type"]:checked')?.value || "bash";
     const parts = ["curl"];
-
+  
     flagCheckboxes.forEach((cb) => {
       if (cb.checked) {
         parts.push(cb.dataset.flag);
       }
     });
-
+  
     argCheckboxes.forEach((cb) => {
       if (cb.checked) {
         const box = cb.closest(".option-item");
         const field = box ? box.querySelector('input[type="text"], textarea') : null;
-        if (field) appendOption(parts, cb.dataset.arg, field);
+        if (field) appendOption(parts, cb.dataset.arg, field, shell);
       }
     });
-    
+  
     const url = urlInput.value.trim() || urlInput.placeholder;
     if (url) {
-      parts.push(escapeShellArg(url));
+      parts.push(escapeArg(url, shell));
     }
+  
     output.value = parts.join(" ");
   };
 
