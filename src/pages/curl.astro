@@ -11,7 +11,7 @@ import "styles/curl.css";
           <input type="url" id="curl-url" placeholder="https://example.com/">
         </div>
 
-        <hr>
+        <br />
 
         <div class="options-grid">
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-i"> ヘッダも取得 (-i)</label>
@@ -69,6 +69,19 @@ import "styles/curl.css";
         <br />
 
         <textarea id="c-out" rows="3" readonly></textarea>
+
+        <br />
+
+        <h2>説明</h2>
+        <p>
+            ものすごい量のオプションが存在しているcurlコマンドを視覚的にわかりやすく書くためのツールです。<br>
+            チェックボックスのぽちぽちとパラメータの入力だけでコマンドが生成できます。あとはコピーしてコンソールで実行してください。
+        </p>
+        <p>
+            なお、本ツールはあくまで個人用として作ったものですので、なんかおかしなところがあるかもしれません。バグはぜひ教えてください。<br>
+            使用頻度が少なそうなために対応していないオプションもありますので、それについてはご自身で追記するなどしてください。<br>
+            また、同時利用不可能なオプションもあります。ご注意。
+        </p>
     </main>
     <script src="/curl.js" defer></script>
 </MainLayout>
