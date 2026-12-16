@@ -86,8 +86,16 @@ document.addEventListener("DOMContentLoaded", () => {
     cb.addEventListener("change", updateCommand);
     const box = cb.closest(".option-item");
     const field = box ? box.querySelector('input[type="text"], textarea') : null;
-    if (field) field.addEventListener("input", updateCommand);
+    if (field) {
+      field.addEventListener("input", () => {
+        if (field.value.trim() !== "") {
+          cb.checked = true;
+        }
+        updateCommand();
+      });
+    }
   });
+
   shellRadios.forEach(r => r.addEventListener("change", updateCommand));
 
   updateCommand();
