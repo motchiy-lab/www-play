@@ -49,15 +49,14 @@ import "styles/curl.css";
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-d"> 送信データ (-d)</label><textarea rows="5" placeholder="[{'message':'hello'}]"></textarea></div>
         </div>  
 
-        <!-- <div id="headers-list"></div>
-        <button type="button" id="add-header">+ ヘッダー追加 (-H)</button>
-        <template id="tpl-header">
-          <div class="options-row">
-            <input type="text" class="h-key" placeholder="Authorization">
-            <input type="text" class="h-val" placeholder="Bearer token">
-            <button type="button" class="remove-row">×</button>
-          </div>
-        </template> -->
+        <br />
+
+        <div class="shell-selector">
+          <label><input type="radio" name="shell-type" value="bash" checked> Linux / Mac (Bash、Zshなど)</label>
+          <label><input type="radio" name="shell-type" value="cmd"> Windows (コマンドプロンプト、PowerShell)</label>
+        </div>
+
+        <br />
 
         <textarea id="c-out" rows="3" readonly></textarea>
     </main>
