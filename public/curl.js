@@ -3,8 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const flagCheckboxes = document.querySelectorAll(".curl-flag");
   const argCheckboxes = document.querySelectorAll(".curl-arg");
   const headersList = document.getElementById("headers-list");
-  const addHeaderBtn = document.getElementById("add-header");
-  const tplHeader = document.getElementById("tpl-header");
+//  const addHeaderBtn = document.getElementById("add-header");
+//  const tplHeader = document.getElementById("tpl-header");
   const output = document.getElementById("c-out");
 
   const escapeShellArg = (str) => {
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
     });
-
+/*
     const headerRows = headersList.querySelectorAll(".options-row");
     headerRows.forEach((row) => {
       const key = row.querySelector(".h-key").value.trim();
@@ -63,6 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
     headersList.appendChild(clone);
     updateCommand();
   });
+  */
 
   urlInput.addEventListener("input", updateCommand);
   flagCheckboxes.forEach((cb) => cb.addEventListener("change", updateCommand));
