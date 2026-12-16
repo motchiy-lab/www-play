@@ -31,7 +31,6 @@ import "styles/curl.css";
 
         <div class="options-grid">
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-X"> メソッド (-X)</label><input type="text" placeholder="POST"></div>
-          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-H"> ヘッダ (-H)</label><input type="text" placeholder="Content-Type: application/json"></div>
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-o"> ファイル名を付けて保存 (-o)</label><input type="text" placeholder="output.txt"></div>
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-u"> 基本認証 (-u)</label><input type="text" placeholder="motchiy:passwd123"></div>
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-A"> User-Agent (-A)</label><input type="text" placeholder="Motchilla/5.0"></div>
@@ -44,6 +43,11 @@ import "styles/curl.css";
         </div>
 
         <br />
+
+        <div class="options-grid">
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-H"> ヘッダ (-H)</label><textarea rows="5" placeholder="Content-Type: application/json"></textarea></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-d"> 送信データ (-d)</label><textarea rows="5" placeholder="[{'message':'hello'}]"></textarea></div>
+        </div>  
 
         <!-- <div id="headers-list"></div>
         <button type="button" id="add-header">+ ヘッダー追加 (-H)</button>
