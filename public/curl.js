@@ -6,12 +6,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const output = document.getElementById("c-out");
   const shellRadios = document.querySelectorAll('input[name="shell-type"]');
 
-  const escapeArg = (val, shell) => {
-    if (shell === "cmd") {
-      return `"${val.replace(/"/g, '\\"')}"`;
-    }
-    return `'${val.replace(/'/g, "'\\''")}'`;
-  };
+    const escapeArg = (val, shell) => {
+      if (/^[a-zA-Z0-9._:/@-]+$/.test(val)) {
+        return val;
+      }
+
+      if (shell === "cmd") {
+        return `"${val.replace(/"/g, '\\"')}"`;
+      }
+      return `'${val.replace(/'/g, "'\\''")}'`;
+    };
+
   
   const formatPayload = (text) => {
     try {
@@ -25,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const raw = field.value.trim() || field.placeholder;
     if (!raw) return;
   
-    if (field.tagName === "TEXTAREA" && opt !== "-d") {
+    if (field.tagName === "TEXTAREA" && opt !== "--data-raw") {
       raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
         .forEach(line => parts.push(`${opt} ${escapeArg(line, shell)}`));
     } else {
