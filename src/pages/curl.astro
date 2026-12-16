@@ -25,6 +25,7 @@ import "styles/curl.css";
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-O"> URLを名前にして保存 (-O)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-f"> 失敗をエラーにする (-f)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-G"> GETで送信 (-G)</label>
+            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="--json"> JSONで送信 (--json)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="--compressed"> 圧縮レスポンスを解凍 (--compressed)</label>
         </div>
 
@@ -39,8 +40,11 @@ import "styles/curl.css";
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-b"> 送信するCookie (-b)</label><input type="text" placeholder="choc_chip_cookie.txt"></div>
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-c"> 受信するCookie (-c)</label><input type="text" placeholder="almond_cookie.txt"></div>
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-m"> 最大通信秒数 (-m)</label><input type="text" placeholder="5"></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="--connect-timeout"> 接続TO秒数 (--connect-timeout)</label><input type="text" placeholder="5"></div>
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-T"> ファイルをアップロード (-T)</label><input type="text" placeholder="file.txt"></div>
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-x"> プロキシサーバ (-x)</label><input type="text" placeholder="https://motchiy.com/"></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="--resolve"> 名前解決の強制 (--resolve)</label><input type="text" placeholder="motchiy.com:80:127.0.0.1"></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-w"> フォーマット出力 (-w)</label><input type="text" placeholder="Status: %{http_code}\nTotal: %{time_total}s\n"></div>
         </div>
 
         <br />
