@@ -30,11 +30,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const raw = field.value.trim() || field.placeholder;
     if (!raw) return;
   
-    if (field.tagName === "TEXTAREA" && opt !== "--data-raw") {
+    if (field.tagName === "TEXTAREA" && opt !== "--data" && opt !== "--data-raw" && opt !== "--data-urlencode") {
       raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
         .forEach(line => parts.push(`${opt} ${escapeArg(line, shell)}`));
     } else {
-      const val = opt === "-d" ? formatPayload(raw) : raw;
+      const val = ((opt === "--data") || (opt === "--data-raw") || (opt === "--data-urlencode")) ? formatPayload(raw) : raw;
       parts.push(`${opt} ${escapeArg(val, shell)}`);
     }
   };
