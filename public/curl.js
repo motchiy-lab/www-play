@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const urlInput = document.getElementById("curl-url");
+  const copyBtn = document.getElementById("copy");
   const flagCheckboxes = document.querySelectorAll(".curl-flag");
   const argCheckboxes = document.querySelectorAll(".curl-arg");
   const output = document.getElementById("c-out");
@@ -60,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   urlInput.addEventListener("input", updateCommand);
+  copyBtn.addEventListenenr("click", () => { navigator.clipboard.writeText(output.value); });
   flagCheckboxes.forEach((cb) => cb.addEventListener("change", updateCommand));
   argCheckboxes.forEach((cb) => {
     cb.addEventListener("change", updateCommand);
