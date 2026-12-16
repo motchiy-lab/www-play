@@ -6,36 +6,50 @@ document.addEventListener("DOMContentLoaded", () => {
   const output = document.getElementById("c-out");
   const shellRadios = document.querySelectorAll('input[name="shell-type"]');
 
-    const escapeArg = (val, shell) => {
-      if (/^[a-zA-Z0-9._:/@-]+$/.test(val)) {
-        return val;
-      }
-
-      if (shell === "cmd") {
-        return `"${val.replace(/"/g, '\\"')}"`;
-      }
-      return `'${val.replace(/'/g, "'\\''")}'`;
-    };
-
-  
-  const formatPayload = (text) => {
-    try {
-      return JSON.stringify(JSON.parse(text));
-    } catch {
-      return text.replace(/\r?\n/g, "");
+  const escapeArg = (val, shell) => {
+    if (/^[a-zA-Z0-9._:/@-]+$/.test(val)) {
+      return val;
     }
+
+    if (shell === "cmd") {
+      return `"${val.replace(/"/g, '\\"')}"`;
+    }
+    return `'${val.replace(/'/g, "'\\''")}'`;
   };
-  
+
+  const isDataOption = (opt) =>
+    opt === "--data" || opt === "--data-raw" || opt === "--data-urlencode";
+
+  const tryFormatJson = (text) => {
+    try {
+      const parsed = JSON.parse(text);
+      if (typeof parsed === "object" && parsed !== null) {
+        return JSON.stringify(parsed);
+      }
+    } catch {}
+    return null;
+  };
+
   const appendOption = (parts, opt, field, shell) => {
     const raw = field.value.trim() || field.placeholder;
     if (!raw) return;
-  
-    if (field.tagName === "TEXTAREA" && opt !== "--data" && opt !== "--data-raw" && opt !== "--data-urlencode") {
-      raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
-        .forEach(line => parts.push(`${opt} ${escapeArg(line, shell)}`));
+
+    if (isDataOption(opt)) {
+      const jsonStr = tryFormatJson(raw);
+      if (jsonStr !== null) {
+        parts.push(`${opt} ${escapeArg(jsonStr, shell)}`);
+        return;
+      }
+    }
+
+    if (field.tagName === "TEXTAREA") {
+      raw
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .forEach((line) => parts.push(`${opt} ${escapeArg(line, shell)}`));
     } else {
-      const val = ((opt === "--data") || (opt === "--data-raw") || (opt === "--data-urlencode")) ? formatPayload(raw) : raw;
-      parts.push(`${opt} ${escapeArg(val, shell)}`);
+      parts.push(`${opt} ${escapeArg(raw, shell)}`);
     }
   };
 
