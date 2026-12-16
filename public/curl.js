@@ -7,6 +7,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const escapeShellArg = (str) => {
     return `'${str.replace(/'/g, "'\\''")}'`;
   };
+  
+  const appendOption = (parts, opt, field) => {
+    const raw = field.value.trim() || field.placeholder;
+    if (!raw) return;
+
+    if (field.tagName === "TEXTAREA" && opt !== "-d") {
+      raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+         .forEach(line => parts.push(`${opt} ${escapeShellArg(line)}`));
+    } else {
+      parts.push(`${opt} ${escapeShellArg(raw)}`);
+    }
+  };
 
   const updateCommand = () => {
     const parts = ["curl"];
@@ -19,13 +31,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     argCheckboxes.forEach((cb) => {
       if (cb.checked) {
-        const optionItem = cb.closest(".option-item");
-        const textInput = optionItem ? optionItem.querySelector('input[type="text"]') : null;
-        const val = textInput ? (textInput.value.trim() || textInput.placeholder) : "";
-        
-        if (val) {
-          parts.push(`${cb.dataset.arg} ${escapeShellArg(val)}`);
-        }
+        const box = cb.closest(".option-item");
+        const field = box ? box.querySelector('input[type="text"], textarea') : null;
+        if (field) appendOption(parts, cb.dataset.arg, field);
       }
     });
     
@@ -40,11 +48,9 @@ document.addEventListener("DOMContentLoaded", () => {
   flagCheckboxes.forEach((cb) => cb.addEventListener("change", updateCommand));
   argCheckboxes.forEach((cb) => {
     cb.addEventListener("change", updateCommand);
-    const optionItem = cb.closest(".option-item");
-    const textInput = optionItem ? optionItem.querySelector('input[type="text"]') : null;
-    if (textInput) {
-      textInput.addEventListener("input", updateCommand);
-    }
+    const box = cb.closest(".option-item");
+    const field = box ? box.querySelector('input[type="text"], textarea') : null;
+    if (field) field.addEventListener("input", updateCommand);
   });
 
   updateCommand();
