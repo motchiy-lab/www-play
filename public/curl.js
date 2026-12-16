@@ -3,20 +3,33 @@ document.addEventListener("DOMContentLoaded", () => {
   const flagCheckboxes = document.querySelectorAll(".curl-flag");
   const argCheckboxes = document.querySelectorAll(".curl-arg");
   const output = document.getElementById("c-out");
+  const shellRadios = document.querySelectorAll('input[name="shell-type"]');
 
-  const escapeShellArg = (str) => {
-    return `'${str.replace(/'/g, "'\\''")}'`;
+  const escapeArg = (val, shell) => {
+    if (shell === "cmd") {
+      return `"${val.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+    }
+    return `'${val.replace(/'/g, "'\\''")}'`;
   };
   
-  const appendOption = (parts, opt, field) => {
+  const formatPayload = (text) => {
+    try {
+      return JSON.stringify(JSON.parse(text));
+    } catch {
+      return text.replace(/\r?\n/g, "");
+    }
+  };
+  
+  const appendOption = (parts, opt, field, shell) => {
     const raw = field.value.trim() || field.placeholder;
     if (!raw) return;
-
+  
     if (field.tagName === "TEXTAREA" && opt !== "-d") {
       raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
-         .forEach(line => parts.push(`${opt} ${escapeShellArg(line)}`));
+        .forEach(line => parts.push(`${opt} ${escapeArg(line, shell)}`));
     } else {
-      parts.push(`${opt} ${escapeShellArg(raw)}`);
+      const val = opt === "-d" ? formatPayload(raw) : raw;
+      parts.push(`${opt} ${escapeArg(val, shell)}`);
     }
   };
 
@@ -52,6 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const field = box ? box.querySelector('input[type="text"], textarea') : null;
     if (field) field.addEventListener("input", updateCommand);
   });
+  shellRadios.forEach(r => r.addEventListener("change", updateCommand));
 
   updateCommand();
 });
