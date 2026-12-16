@@ -21,10 +21,11 @@ import "styles/curl.css";
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-#"> 進捗をバーで表示 (-#)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-sS"> 進捗を非表示 (-sS)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-s"> 進捗やエラーを非表示 (-s)</label>
-            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-V"> 詳細を出力 (-V)</label>
+            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-v"> 詳細を出力 (-v)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-O"> URLを名前にして保存 (-O)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-f"> 失敗をエラーにする (-f)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-G"> GETで送信 (-G)</label>
+            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="--compressed"> 圧縮レスポンスを解凍 (--compressed)</label>
         </div>
 
         <br />
@@ -46,7 +47,10 @@ import "styles/curl.css";
 
         <div class="options-grid">
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-H"> ヘッダ (-H)</label><textarea rows="5" placeholder="Content-Type: application/json"></textarea></div>
-          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="--data-raw"> 送信データ (--data-raw)</label><textarea rows="5" placeholder="[{&quot;message&quot;:&quot;hello&quot;}]"></textarea></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-F"> フォームデータ送信 (-F)</label><textarea rows="5" placeholder="@image.png"></textarea></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="--data"> 送信データ（多種） (--data)</label><textarea rows="5" placeholder="@data.json"></textarea></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="--data-raw"> 送信データ（生） (--data-raw)</label><textarea rows="5" placeholder="[{&quot;message&quot;:&quot;hello&quot;}]"></textarea></div>
+          <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="--data-urlencode"> 送信データ（URLエンコード） (--data-urlencode)</label><textarea rows="5" placeholder="[{&quot;message&quot;:&quot;hello&quot;}]"></textarea></div>
         </div>  
 
         <br />
