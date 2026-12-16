@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   urlInput.addEventListener("input", updateCommand);
-  copyBtn.addEventListenenr("click", () => { navigator.clipboard.writeText(output.value); });
+  copyBtn.addEventListener("click", () => { navigator.clipboard.writeText(output.value); });
   flagCheckboxes.forEach((cb) => cb.addEventListener("change", updateCommand));
   argCheckboxes.forEach((cb) => {
     cb.addEventListener("change", updateCommand);
