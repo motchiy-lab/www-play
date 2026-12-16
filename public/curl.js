@@ -28,6 +28,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
     });
+    
+    const url = urlInput.value.trim() || urlInput.placeholder;
+    if (url) {
+      parts.push(escapeShellArg(url));
+    }
+    output.value = parts.join(" ");
   };
 
   urlInput.addEventListener("input", updateCommand);
