@@ -44,10 +44,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (url) {
       parts.push(escapeShellArg(url));
     }
-    output.value = parts.join(" ");
+    output.value = parts.join(" "); */
   };
 
-  addHeaderBtn.addEventListener("click", () => {
+/*
+    addHeaderBtn.addEventListener("click", () => {
     const clone = tplHeader.content.cloneNode(true);
     const row = clone.querySelector(".options-row");
 
