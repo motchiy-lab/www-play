@@ -85,3 +85,9 @@
 details {
   margin: 12px 0px;
 }
+
+summary {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
