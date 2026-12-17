@@ -23,19 +23,19 @@ import "styles/curl.css";
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-f"> 失敗をエラーにする (-f)</label>
             <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-sS"> 進捗を非表示 (-sS)</label>
         </div>
-        <div class="options-grid">
-          <details>
-            <summary>その他のオプション</summary>
-            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-k"> 証明書エラーを無視 (-k)</label>
-            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-#"> 進捗をバーで表示 (-#)</label>
-            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-s"> 進捗やエラーを非表示 (-s)</label>
-            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-G"> GETで送信 (-G)</label>
-            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="--compressed"> 圧縮レスポンスを解凍 (--compressed)</label>
-            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-g"> URLのカッコを連番とみなさない (-g)</label>
-            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="--trace-time"> 記録時に時間を付記 (--trace-time)</label>
-            <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-r"> 範囲を指定 (-r)</label>
-          </details>
-        </div>
+        <details>
+          <summary>その他のオプション</summary>
+          <div class="options-grid">
+              <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-k"> 証明書エラーを無視 (-k)</label>
+              <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-#"> 進捗をバーで表示 (-#)</label>
+              <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-s"> 進捗やエラーを非表示 (-s)</label>
+              <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-G"> GETで送信 (-G)</label>
+              <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="--compressed"> 圧縮レスポンスを解凍 (--compressed)</label>
+              <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-g"> URLのカッコを連番とみなさない (-g)</label>
+              <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="--trace-time"> 記録時に時間を付記 (--trace-time)</label>
+              <label class="post-checkbox"><input type="checkbox" class="curl-flag" data-flag="-r"> 範囲を指定 (-r)</label>
+          </div>
+        </details>
 
         <br />
 
@@ -43,9 +43,9 @@ import "styles/curl.css";
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-X"> メソッド (-X)</label><input type="text" placeholder="POST"></div>
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-o"> ファイル名を付けて保存 (-o)</label><input type="text" placeholder="output.txt"></div>
         </div>
-        <div class="options-grid">
-          <details>
-            <summary>その他のオプション</summary>
+        <details>
+          <summary>その他のオプション</summary>
+          <div class="options-grid">
             <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-u"> 基本認証 (-u)</label><input type="text" placeholder="motchiy:passwd123"></div>
             <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-A"> User-Agent (-A)</label><input type="text" placeholder="Motchilla/5.0"></div>
             <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-e"> リファラURL (-e)</label><input type="text" placeholder="https://motchiy.com/"></div>
@@ -58,8 +58,8 @@ import "styles/curl.css";
             <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="--resolve"> 名前解決の強制 (--resolve)</label><input type="text" placeholder="motchiy.com:80:127.0.0.1"></div>
             <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-w"> フォーマット出力 (-w)</label><input type="text" placeholder="Status: %{http_code}\nTotal: %{time_total}s\n"></div>
             <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="--trace-ascii"> データを記録 (--trace-ascii)</label><input type="text" placeholder="logs.txt"></div>
-          </details>
-        </div>
+          </div>
+        </details>
 
         <br />
 
@@ -68,13 +68,14 @@ import "styles/curl.css";
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="--data"> 送信データ（多種） (--data)</label><textarea rows="5" placeholder="@data.json"></textarea></div>
           <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="--data-raw"> 送信データ（生） (--data-raw)</label><textarea rows="5" placeholder="[{&quot;message&quot;:&quot;hello&quot;}]"></textarea></div>
         </div>
-        <div class="options-grid">
-          <details>
-            <summary>その他のオプション</summary>
+
+        <details>
+          <summary>その他のオプション</summary>
+          <div class="options-grid">
             <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="--data-urlencode"> 送信データ（URLエンコード） (--data-urlencode)</label><textarea rows="5" placeholder="[{&quot;message&quot;:&quot;hello&quot;}]"></textarea></div>
             <div class="option-item"><label class="checkbox-item"><input type="checkbox" class="curl-arg" data-arg="-F"> フォームデータ送信 (-F)</label><textarea rows="5" placeholder="@image.png"></textarea></div>
-          </details>
-        </div>  
+          </div>
+        </details>
 
         <br />
 
