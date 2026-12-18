@@ -8,7 +8,8 @@
 .section-title,
 .swap-arrow {
   text-align: center;
-  margin: 12px 0;
+  margin: 6px 0;
+  font-weight: bold;
 }
 
 .documents-container input[type="number"] {
