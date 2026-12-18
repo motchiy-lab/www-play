@@ -2,7 +2,7 @@
   display: block;
   margin-bottom: 5px;
   font-weight: bold;
-  justify-content: center;
+  margin: 0 auto;
 }
 
 .documents-container input[type="number"] {
