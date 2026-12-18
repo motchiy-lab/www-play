@@ -5,6 +5,12 @@
   margin: 0 auto;
 }
 
+.section-title,
+.swap-arrow {
+  text-align: center;
+  margin: 12px 0;
+}
+
 .documents-container input[type="number"] {
   box-sizing: border-box;
   width: 100%;
