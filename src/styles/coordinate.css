@@ -1,0 +1,27 @@
+.documents-container label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  justify-content: center;
+}
+
+.documents-container input[type="number"] {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 16px;
+}
+
+.option-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
