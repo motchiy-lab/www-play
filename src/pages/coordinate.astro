@@ -1,0 +1,33 @@
+---
+import MainLayout from "layouts/Main.astro";
+import "styles/coordinate.css";
+---
+
+<MainLayout title="Minecraftオーバーワールド・ネザー座標変換器 - Play on Heiki!" description="Minecraftにおけるオーバーワールドとネザーの座標を相互に変換する便利ツールです！ネザーゲートの作成時に参考にしてみてください。" tags="Minecraft,座標,ネザー" pageClass="coordinate-page">
+    <main class="documents-container">
+        <h1>オーバーワールド・ネザー座標変換器</h1>
+        <label>オーバーワールド</label>
+        <div class="options-grid">
+          <div class="option-item"><label>X座標</label><input type="number" id="over-x"></div>
+          <div class="option-item"><label>Y座標</label><input type="number" id="over-y"></div>
+          <div class="option-item"><label>Z座標</label><input type="number" id="over-z"></div>
+        </div>
+        <label>⇅</label>
+        <label>ネザー</label>
+        <div class="options-grid">
+          <div class="option-item"><label>X座標</label><input type="number" id="nether-x"></div>
+          <div class="option-item"><label>Y座標</label><input type="number" id="nether-y"></div>
+          <div class="option-item"><label>Z座標</label><input type="number" id="nether-z"></div>
+        </div>
+
+    <h2>説明</h2>
+    <p>
+        オーバーワールドまたはネザーにおける座標を入力すると、もういっぽうでの座標を算出し、表示します。
+    </p>
+    <p>
+        まあ内部的にはXZを8で割っているだけなのですがね。Y座標は関係しません。<br>
+        混線や配置のズレなどがあるので、あくまで参考程度にどうぞ。
+    </p>
+    </main>
+    <script src="/coordinate.js" defer></script>
+</MainLayout>
