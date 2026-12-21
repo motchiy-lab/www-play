@@ -517,6 +517,8 @@ async function handleKeydown(e) {
 
     addRandomTile();
     addRandomTile();
+    addRandomTile();
+    addRandomTile();
     gameOver = checkGameOver();
     updateBoard();
   } finally {
