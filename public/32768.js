@@ -126,6 +126,20 @@ function setGame() {
 
   addRandomTile();
   addRandomTile();
+  addRandomTile();
+  addRandomTile();
+  addRandomTile();
+  addRandomTile();
+  addRandomTile();
+  addRandomTile();
+  addRandomTile();
+  addRandomTile();
+  addRandomTile();
+  addRandomTile();
+  addRandomTile();
+  addRandomTile();
+  addRandomTile();
+  addRandomTile();
   updateBoard();
 }
 
@@ -515,6 +529,18 @@ async function handleKeydown(e) {
   try {
     await animateMovesAndMerges(oldActiveTileElementsMap, allChanges);
 
+    addRandomTile();
+    addRandomTile();
+    addRandomTile();
+    addRandomTile();
+    addRandomTile();
+    addRandomTile();
+    addRandomTile();
+    addRandomTile();
+    addRandomTile();
+    addRandomTile();
+    addRandomTile();
+    addRandomTile();
     addRandomTile();
     addRandomTile();
     addRandomTile();
