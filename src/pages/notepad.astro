@@ -1,0 +1,35 @@
+---
+import MainLayout from "layouts/Main.astro";
+import "styles/notepad.css";
+---
+
+<MainLayout title="シンプルブラウザメモ帳 - Play on Heiki!" description="ブラウザ上で動作する、すぐに使えて簡単に編集できる安全なメモ帳です！書き込んだ内容は外部サーバーには一切送信されません。" tags="メモ,便利ツール" pageClass="notepad-page">
+    <main class="documents-container">
+        <h1>シンプルブラウザメモ帳</h1>
+            <div id="notepads"></div>
+        
+            <button type="button" id="add-btn">入力欄を追加</button>
+  
+            <template id="notepad-template">
+              <div class="textarea-notepad">
+                <textarea name="notes[]" rows="6" placeholder="メモを入力……"></textarea>
+                <button type="button" class="remove-btn">削除</button>
+              </div>
+            </template>
+
+        <h2>説明</h2>
+        <p>
+            ブラウザ上で動作する、シンプルで便利なメモ帳です。<br>
+            メモを追加したり削除したりできます。字数制限も基本的にありません。
+        </p>
+        <p>
+            ページを閉じても、メモの内容はブラウザへ保存されますので、また次に開いたらすぐに続きから編集できます。<br>
+            機能はブラウザだけで完全に完結し、書き込んだ内容が外部のサーバーなどへ送信されることは一切ありませんので、安心してお使いいただけます！
+        </p>
+        <p>
+            なお、複数のデバイスや別のブラウザアプリを使用した場合などは、保存内容は同期されません。複数デバイスで同時に利用する必要がある時は、Google Docsなどの別ツールの使用をご検討ください。<br>
+            また、履歴の操作などからデータを削除した場合、メモの内容も消える可能性があります。大事なものはファイルや現実のメモなど、消えるリスクが少ないところにも保存しておくようにしましょう。
+        </p>
+    </main>
+    <script src="/notepad.js" defer></script>
+</MainLayout>
