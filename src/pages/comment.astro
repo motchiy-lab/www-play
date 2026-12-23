@@ -1,0 +1,33 @@
+---
+import MainLayout from "layouts/Main.astro";
+import "styles/coordinate.css";
+---
+
+<MainLayout title="コメントリムーバー - Play on Heiki!" description="各種プログラミング言語におけるコメントを簡単に削除するツールです。" tags="プログラム,コメント" pageClass="coordinate-page">
+    <main class="documents-container">
+        <h1>コメントリムーバー</h1>
+        <p class="section-title">フォーマット前のコード</p>
+        <textarea id="original-code" rows="6" placeholder="コードを入力・コピペしてください……"></textarea>
+        <div class="lang-selector">
+          <label><input type="radio" name="lang-type" value="c" checked> C言語系 (&sol;&sol;…… または &sol;*……*&sol;)</label>
+          <label><input type="radio" name="lang-type" value="py"> Python系 (#……)</label>
+          <label><input type="radio" name="lang-type" value="html"> HTML系 (&lt;!--……--&gt;)</label>
+          <label><input type="radio" name="lang-type" value="sql"> SQL系 (--……)</label>
+          <label><input type="radio" name="lang-type" value="asm"> アセンブリ系 (;……)</label>
+          <label><input type="radio" name="lang-type" value="vb"> VB.NET系 (&apos;……)</label>
+          <label><input type="radio" name="lang-type" value="fort"> Fortran系 (!……)</label>
+        </div>
+        <p class="swap-arrow" aria-hidden="true">⇅</p>
+        <p class="section-title">フォーマット済みのコード</p>
+        <textarea id="formatted-code" rows="6" readonly></textarea>
+
+    <h2>説明</h2>
+    <p>
+        指定した言語の形式で書かれたコメントを一括削除します。
+    </p>
+    <p>
+        かなり雑なスクリプトを組んでいるので、文字列中に当該文字が出てくる場合などは壊れるケースがあります。気をつけてください。
+    </p>
+    </main>
+    <script src="/coordinate.js" defer></script>
+</MainLayout>
