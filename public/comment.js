@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const originalCodeEl = document.getElementById("original-code");
   const formattedCodeEl = document.getElementById("formatted-code");
+  const copyBtn = document.getElementById("copy");
   const langRadios = document.querySelectorAll('input[name="lang-type"]');
 
   const regexMap = {
@@ -36,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
     formattedCodeEl.value = result;
   }
   originalCodeEl.addEventListener("input", removeComments);
+  copyBtn.addEventListener("click", () => { navigator.clipboard.writeText(formattedCodeEl.value); });
   langRadios.forEach((radio) => {
     radio.addEventListener("change", removeComments);
   });
