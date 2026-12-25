@@ -1,152 +1,75 @@
-
 (() => {
   "use strict";
 
-  const charactersInput = document.getElementById("characters");
-  const generatesInput = document.getElementById("generates");
+  const $ = (id) => document.getElementById(id);
 
-  const lowerCheckbox = document.getElementById("lower");
-  const upperCheckbox = document.getElementById("uuper");
-  const numberCheckbox = document.getElementById("number");
-  const symbolCheckbox = document.getElementById("symbol");
+  const characters = $("characters");
+  const generates = $("generates");
 
-  const output = document.getElementById("generated-passwords");
+  const lower = $("lower");
+  const upper = $("uuper");
+  const number = $("number");
+  const symbol = $("symbol");
+
+  const output = $("generated-passwords");
+  const generateButton = $("generate-btn");
   const copyButton = document.querySelector(".copy-btn");
 
-  if (
-    !charactersInput ||
-    !generatesInput ||
-    !lowerCheckbox ||
-    !upperCheckbox ||
-    !numberCheckbox ||
-    !symbolCheckbox ||
-    !output ||
-    !copyButton
-  ) {
-    console.error("Password generator: 必要なHTML要素が見つかりません。");
-    return;
-  }
-
-  const CHARSETS = {
+  const charset = {
     lower: "abcdefghijklmnopqrstuvwxyz",
     upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     number: "0123456789",
     symbol: "!@#$%^&*()_+-=[]{};:,.<>?"
   };
 
-  const DEFAULT_LENGTH = 16;
-  const DEFAULT_COUNT = 1;
+  let passwords = [];
 
-  let generatedPasswords = [];
-
-  function secureRandomInt(max) {
-    if (!window.crypto || !window.crypto.getRandomValues) {
-      throw new Error("安全な乱数生成に対応していません。");
-    }
-
+  function randomInt(max) {
     const range = 0x100000000;
     const limit = Math.floor(range / max) * max;
-
     const array = new Uint32Array(1);
 
-    let value;
-
     do {
-      window.crypto.getRandomValues(array);
-      value = array[0];
-    } while (value >= limit);
+      crypto.getRandomValues(array);
+    } while (array[0] >= limit);
 
-    return value % max;
+    return array[0] % max;
   }
 
-  function generatePassword(length, charset) {
-    let password = "";
+  function createPassword(length, chars) {
+    let result = "";
 
     for (let i = 0; i < length; i++) {
-      const index = secureRandomInt(charset.length);
-      password += charset[index];
+      result += chars[randomInt(chars.length)];
     }
 
-    return password;
+    return result;
   }
 
   function getCharset() {
-    let charset = "";
+    let chars = "";
 
-    if (lowerCheckbox.checked) {
-      charset += CHARSETS.lower;
-    }
+    if (lower.checked) chars += charset.lower;
+    if (upper.checked) chars += charset.upper;
+    if (number.checked) chars += charset.number;
+    if (symbol.checked) chars += charset.symbol;
 
-    if (upperCheckbox.checked) {
-      charset += CHARSETS.upper;
-    }
-
-    if (numberCheckbox.checked) {
-      charset += CHARSETS.number;
-    }
-
-    if (symbolCheckbox.checked) {
-      charset += CHARSETS.symbol;
-    }
-
-    return charset;
+    return chars;
   }
 
   function showMessage(message) {
     output.replaceChildren();
 
-    const messageElement = document.createElement("p");
-    messageElement.textContent = message;
+    const p = document.createElement("p");
+    p.textContent = message;
 
-    output.appendChild(messageElement);
-  }
-
-  function generate() {
-    const length = Number(charactersInput.value || DEFAULT_LENGTH);
-    const count = Number(generatesInput.value || DEFAULT_COUNT);
-
-    const charset = getCharset();
-
-    if (!Number.isInteger(length) || length < 1 || length > 256) {
-      generatedPasswords = [];
-      showMessage("文字数は1〜256の整数で指定してください。");
-      return;
-    }
-
-    if (!Number.isInteger(count) || count < 1 || count > 100) {
-      generatedPasswords = [];
-      showMessage("生成数は1〜100の整数で指定してください。");
-      return;
-    }
-
-    if (!charset.length) {
-      generatedPasswords = [];
-      showMessage("使用する文字種を1つ以上選択してください。");
-      return;
-    }
-
-    try {
-      generatedPasswords = [];
-
-      for (let i = 0; i < count; i++) {
-        generatedPasswords.push(
-          generatePassword(length, charset)
-        );
-      }
-
-      renderPasswords();
-
-    } catch (error) {
-      generatedPasswords = [];
-      showMessage("パスワードを生成できませんでした。");
-      console.error(error);
-    }
+    output.appendChild(p);
   }
 
   function renderPasswords() {
     output.replaceChildren();
 
-    generatedPasswords.forEach((password, index) => {
+    passwords.forEach((password, index) => {
       const item = document.createElement("div");
       item.className = "generated-password-item";
 
@@ -156,62 +79,78 @@
       const value = document.createElement("code");
       value.textContent = password;
 
-      item.appendChild(label);
-      item.appendChild(value);
-
+      item.append(label, value);
       output.appendChild(item);
     });
   }
 
-  async function copyPasswords() {
-    if (generatedPasswords.length === 0) {
-      alert("コピーできるパスワードがありません。");
+  function generatePasswords() {
+    const length = Number(characters.value || 16);
+    const count = Number(generates.value || 1);
+
+    const chars = getCharset();
+
+    if (!Number.isInteger(length) || length < 1 || length > 256) {
+      passwords = [];
+      showMessage("文字数は1〜256で指定してください。");
       return;
     }
 
-    const text = generatedPasswords.join("\n");
+    if (!Number.isInteger(count) || count < 1 || count > 100) {
+      passwords = [];
+      showMessage("生成数は1〜100で指定してください。");
+      return;
+    }
+
+    if (!chars.length) {
+      passwords = [];
+      showMessage("文字種を1つ以上選択してください。");
+      return;
+    }
 
     try {
-      await navigator.clipboard.writeText(text);
-      alert("パスワードをコピーしました！");
-    } catch (error) {
-      const textarea = document.createElement("textarea");
+      passwords = [];
 
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-
-      document.body.appendChild(textarea);
-      textarea.select();
-      const success = document.execCommand("copy");
-
-      textarea.remove();
-
-      if (success) {
-        alert("パスワードをコピーしました！");
-      } else {
-        alert("コピーに失敗しました。");
+      for (let i = 0; i < count; i++) {
+        passwords.push(createPassword(length, chars));
       }
+
+      renderPasswords();
+
+    } catch (error) {
+      passwords = [];
+      showMessage("生成に失敗しました。");
+      console.error(error);
     }
   }
 
-  [
-    charactersInput,
-    generatesInput,
-    lowerCheckbox,
-    upperCheckbox,
-    numberCheckbox,
-    symbolCheckbox
-  ].forEach(element => {
-    element.addEventListener("input", generate);
-    element.addEventListener("change", generate);
+  generateButton.addEventListener("click", generatePasswords);
+
+  copyButton.addEventListener("click", async () => {
+    if (!passwords.length) {
+      alert("先にパスワードを生成してください。");
+      return;
+    }
+
+    const text = passwords.join("\n");
+
+    try {
+      await navigator.clipboard.writeText(text);
+      alert("コピーしました！");
+    } catch (error) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const success = document.execCommand("copy");
+      textarea.remove();
+
+      alert(success ? "コピーしました！" : "コピーに失敗しました。");
+    }
   });
-  copyButton.addEventListener("click", copyPasswords);
-  if (!charactersInput.value) {
-    charactersInput.value = DEFAULT_LENGTH;
-  }
-  if (!generatesInput.value) {
-    generatesInput.value = DEFAULT_COUNT;
-  }
-  generate();
+
+  generatePasswords();
+
 })();
