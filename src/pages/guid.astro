@@ -6,15 +6,12 @@ import "styles/guid.css";
 <MainLayout title="GUID生成機 - Play on Heiki!" description="ランダムなGUID（UUID）を生成できるツールです。生成数やハイフン、大文字・小文字を指定できます。" tags="GUID,UUID,生成,ツール" pageClass="guid-page">
   <main class="documents-container">
     <h1>GUID生成機</h1>
-    <p class="section-title">生成オプション</p>
     <div class="options-grid">
       <div class="option-item">
         <label for="generates">生成数</label>
         <input type="number" id="generates" min="1" max="100" value="1">
       </div>
     </div>
-  
-    <p class="section-title">表示オプション</p>
     <div class="options-grid">
       <label class="guid-checkbox"><input type="checkbox" id="hyphens" checked>ハイフンあり</label>
       <label class="guid-checkbox"><input type="checkbox" id="uppercase">大文字で表示</label>
@@ -23,7 +20,6 @@ import "styles/guid.css";
     <button type="button" id="generate-btn">生成</button>
     <br>
     <div id="generated-guids"></div>
-    <br>
     <button type="button" class="copy-btn">コピー</button>
   
     <h2>説明</h2>
