@@ -12,7 +12,7 @@
   const symbol = $("symbol");
 
   const output = $("generated-passwords");
-  const generateButton = $("generate-btn");
+  const generateButton = $("gen-btn");
   const copyButton = document.querySelector(".copy-btn");
 
   const charset = {
