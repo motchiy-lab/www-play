@@ -1,0 +1,58 @@
+.section-title {
+  text-align: center;
+  margin: 6px 0;
+  font-weight: bold;
+}
+
+.documents-container input[type="number"] {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.documents-container input[type="checkbox"] {
+  display: flex;
+  align-items: center;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 16px;
+}
+
+.guid-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.option-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#generated-guids {
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 8px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.generated-guid {
+  margin: 6px 0;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-family: monospace;
+  overflow-wrap: anywhere;
+}
+
+#generate-btn {
+  cursor: pointer;
+}
