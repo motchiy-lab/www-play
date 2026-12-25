@@ -1,0 +1,40 @@
+---
+import MainLayout from "layouts/Main.astro";
+import "styles/guid.css";
+---
+
+<MainLayout title="GUID生成機 - Play on Heiki!" description="ランダムなGUID（UUID）を生成できるツールです。生成数やハイフン、大文字・小文字を指定できます。" tags="GUID,UUID,生成,ツール" pageClass="guid-page">
+  <main class="documents-container">
+    <h1>GUID生成機</h1>
+    <p class="section-title">生成オプション</p>
+    <div class="options-grid">
+      <div class="option-item">
+        <label for="generates">生成数</label>
+        <input type="number" id="generates" min="1" max="100" value="1">
+      </div>
+    </div>
+  
+    <p class="section-title">表示オプション</p>
+    <div class="options-grid">
+      <label class="guid-checkbox"><input type="checkbox" id="hyphens" checked>ハイフンあり</label>
+      <label class="guid-checkbox"><input type="checkbox" id="uppercase">大文字で表示</label>
+    </div>
+    <br>
+    <button type="button" id="generate-btn">生成</button>
+    <br>
+    <div id="generated-guids"></div>
+    <br>
+    <button type="button" class="copy-btn">コピー</button>
+  
+    <h2>説明</h2>
+    <p>
+      ランダムなGUID（Globally Unique Identifier）を生成するツールです。<br>
+      UUID v4形式を使用しており、暗号学的に安全な乱数生成機能を利用しています。
+    </p>
+    <p>
+      GUIDは、データベースのレコード識別子やファイル識別子、システム間のデータ管理などに利用できます。<br>
+      GUIDを生成する際、ハイフンの有無や大文字・小文字を変更できます。
+    </p>
+  </main>
+  <script src="/guid.js" defer></script>
+</MainLayout>
