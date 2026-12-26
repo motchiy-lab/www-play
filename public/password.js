@@ -109,5 +109,15 @@ document.addEventListener("DOMContentLoaded", () => {
       console.error(error);
       alert("コピーできませんでした。HTTPS環境でお試しください。");
     }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const length = Number(charactersInput.value);
+      const selectedSets = [];
+      if (lowerInput?.checked) selectedSets.push(charSets.lower);
+      if (upperInput?.checked) selectedSets.push(charSets.upper);
+      if (numberInput?.checked) selectedSets.push(charSets.number);
+      if (symbolInput?.checked) selectedSets.push(charSets.symbol);
+      generatePassword(length, selectedSets);
+    });
   });
 });
