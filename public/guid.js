@@ -68,10 +68,6 @@ document.addEventListener("DOMContentLoaded", () => {
       await navigator.clipboard.writeText(
         guids.join("\n")
       );
-      copyButton.textContent = "コピーしました！";
-      setTimeout(() => {
-        copyButton.textContent = "コピー";
-      }, 1500);
     } catch (error) {
       alert("コピーできませんでした。");
     }
